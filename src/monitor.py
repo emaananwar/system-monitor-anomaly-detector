@@ -1,7 +1,10 @@
 import psutil
 import time
 import csv
+import os
 from datetime import datetime
+
+file_path = "data/metrics.csv"
 
 print("Script is running!")
 
@@ -12,8 +15,14 @@ def collect_metrics():
     return [timestamp, cpu_usage, memory_usage]
 
 def writeToCSV(metrics):
-    with open("data/metrics.csv", mode = "a", newline = "") as file:
+    file_exists = os.path.isfile(file_path)
+
+    with open(file_path, mode = "a", newline = "") as file:
         writer = csv.writer(file)
+
+        if not file_exists:
+            writer.writerow(["timestamp", "cpu_percent", "memory_percent"])
+            
         writer.writerow(metrics)
 
 if __name__ == "__main__":
